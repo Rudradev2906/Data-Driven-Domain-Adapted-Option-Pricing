@@ -1,0 +1,127 @@
+Analysis grid : 30 pts, m ∈ [0.7, 1.3], Δm = 0.020690
+Extended grid : 34 pts, m ∈ [0.6586, 1.3414]
+
+=================================================================
+STAGE 1: Loading data
+=================================================================
+  [NIFTY] Loaded 1,594,407 rows  2015-01-02 → 2020-04-30
+  [BANKNIFTY] Loaded 572,738 rows  2015-01-01 → 2020-04-30
+  [NIFTY] τ ~ 30 filter: 44,882 rows, 522 trading days
+  [BANKNIFTY] τ ~ 30 filter: 58,040 rows, 1032 trading days
+  Spot series — N50: 1302 days, BNF: 1308 days
+
+=================================================================
+STAGE 2 & 3: Extended phi grid → ρ_t
+=================================================================
+  [NIFTY] ρ grid: 522 days  (0 skipped)
+  [BANKNIFTY] ρ grid: 1031 days  (1 skipped)
+  Saved rho_grid_n50.csv + rho_grid_bnf.csv
+
+=================================================================
+STAGE 4: Date splits
+=================================================================
+  [NIFTY] train     : 363 days  2015-01-02 → 2019-08-30
+  [NIFTY] typical   : 79 days  2019-09-03 → 2019-12-31
+  [NIFTY] atypical  : 80 days  2020-01-01 → 2020-04-30
+  [BANKNIFTY] train     : 873 days  2015-01-01 → 2019-08-30
+  [BANKNIFTY] typical   : 78 days  2019-09-03 → 2019-12-31
+  [BANKNIFTY] atypical  : 80 days  2020-01-01 → 2020-04-30
+
+=================================================================
+STAGE 5 & 6: Training configurations + Evaluation
+=================================================================
+
+=================================================================
+TRAINING CONFIGURATION: N50
+=================================================================
+
+  Training on 363 day-curves (N50)
+
+  STAGE 5: Training Joint Ridge model (with α grid search)
+    Joint feature matrix: X=(352, 300), Y=(352, 30)  [30 moneyness pts × 10 lags → 300 features]
+    Running α grid search over [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0] ...
+    α grid search  |  val ρ-RMSE  →  α=0.01: 7.098621  α=0.1: 4.948964  α=1.0: 3.051668  α=10.0: 2.194358  α=100.0: 1.576701  α=1000.0: 1.304505  ←
+    Selected α = 1000.0
+    Joint Ridge model trained  |  feature dim=300  samples=352  best_α=1000.0  val ρ-RMSE=1.304505
+  Selected α = 1000.0
+
+  STAGE 6: Normalised price RMSE
+    train=N50 → test=NIFTY typical                          N=  79  RMSE=0.7320
+    train=N50 → test=NIFTY atypical                         N=  80  RMSE=2.1651
+    train=N50 → test=BANKNIFTY typical                      N=  78  RMSE=0.8329
+    train=N50 → test=BANKNIFTY atypical                     N=  80  RMSE=2.1099
+
+=================================================================
+TRAINING CONFIGURATION: BNF
+=================================================================
+
+  Training on 873 day-curves (BNF)
+
+  STAGE 5: Training Joint Ridge model (with α grid search)
+    Joint feature matrix: X=(862, 300), Y=(862, 30)  [30 moneyness pts × 10 lags → 300 features]
+    Running α grid search over [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0] ...
+    α grid search  |  val ρ-RMSE  →  α=0.01: 1.300149  α=0.1: 1.262973  α=1.0: 1.174175  α=10.0: 1.066126  α=100.0: 0.952311  α=1000.0: 0.898853  ←
+    Selected α = 1000.0
+    Joint Ridge model trained  |  feature dim=300  samples=862  best_α=1000.0  val ρ-RMSE=0.898853
+  Selected α = 1000.0
+
+  STAGE 6: Normalised price RMSE
+    train=BNF → test=NIFTY typical                          N=  79  RMSE=0.6784
+    train=BNF → test=NIFTY atypical                         N=  80  RMSE=2.1727
+    train=BNF → test=BANKNIFTY typical                      N=  78  RMSE=0.7446
+    train=BNF → test=BANKNIFTY atypical                     N=  80  RMSE=2.1052
+
+=================================================================
+TRAINING CONFIGURATION: N50+BNF
+=================================================================
+
+  Training on 1236 day-curves (N50+BNF)
+
+  STAGE 5: Training Joint Ridge model (with α grid search)
+    Joint feature matrix: X=(1225, 300), Y=(1225, 30)  [30 moneyness pts × 10 lags → 300 features]
+    Running α grid search over [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0] ...
+    α grid search  |  val ρ-RMSE  →  α=0.01: 1.437276  α=0.1: 1.435628  α=1.0: 1.420647  α=10.0: 1.331935  α=100.0: 1.145409  α=1000.0: 1.056157  ←
+    Selected α = 1000.0
+    Joint Ridge model trained  |  feature dim=300  samples=1225  best_α=1000.0  val ρ-RMSE=1.056157
+  Selected α = 1000.0
+
+  STAGE 6: Normalised price RMSE
+    train=N50+BNF → test=NIFTY typical                      N=  79  RMSE=0.5775
+    train=N50+BNF → test=NIFTY atypical                     N=  80  RMSE=2.0176
+    train=N50+BNF → test=BANKNIFTY typical                  N=  78  RMSE=0.6234
+    train=N50+BNF → test=BANKNIFTY atypical                 N=  80  RMSE=2.1519
+
+=================================================================
+BLACK-SCHOLES HISTORICAL VOLATILITY BENCHMARK (window=30 days)
+=================================================================
+    BS-HV benchmark  N50 typical                         N=  79  RMSE=1.1846
+    BS-HV benchmark  N50 atypical                        N=  80  RMSE=2.5730
+    BS-HV benchmark  BNF typical                         N=  78  RMSE=1.2851
+    BS-HV benchmark  BNF atypical                        N=  80  RMSE=2.7972
+
+========================================================================
+  RMSEs of normalised option price prediction — Ridge Regression
+========================================================================
+                                                      Test - N50          Test - BNF         
+                                                         Typical Atypical    Typical Atypical
+Symbol(s) of Training data Approach                                                          
+-                          Benchmark – BS (Hist. Vol)     1.1846   2.5730     1.2851   2.7972
+N50                        Joint Ridge (AR)               0.7320   2.1651     0.8329   2.1099
+BNF                        Joint Ridge (AR)               0.6784   2.1727     0.7446   2.1052
+N50+BNF                    Joint Ridge (AR)               0.5775   2.0176     0.6234   2.1519
+========================================================================
+
+=================================================================
+DIAGNOSTIC PLOTS
+=================================================================
+  Saved → ./updated_regression_output_latest/rnd_diagnostics_nifty.png
+  Saved → ./updated_regression_output_latest/rnd_diagnostics_banknifty.png
+  Saved → ./updated_regression_output_latest/result_diagnostics_nifty_trainN50.png
+  Saved → ./updated_regression_output_latest/result_diagnostics_banknifty_trainN50.png
+  Saved → ./updated_regression_output_latest/result_diagnostics_nifty_trainBNF.png
+  Saved → ./updated_regression_output_latest/result_diagnostics_banknifty_trainBNF.png
+  Saved → ./updated_regression_output_latest/result_diagnostics_nifty_trainN50BNF.png
+  Saved → ./updated_regression_output_latest/result_diagnostics_banknifty_trainN50BNF.png
+
+Done!  All outputs saved to ./updated_regression_output_latest/
+

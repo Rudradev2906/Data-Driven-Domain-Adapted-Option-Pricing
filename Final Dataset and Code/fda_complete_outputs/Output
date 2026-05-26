@@ -1,0 +1,115 @@
+FDA grid: 30 points, m ∈ [0.7, 1.3], Δm = 0.020690
+B-spline: order=4, n_basis=15, λ=0.001
+FPCA: K=3 components, VAR lags=5
+
+=================================================================
+STAGE 1: Loading & filtering data
+=================================================================
+  [NIFTY] Loaded 1,594,407 rows  2015-01-02 → 2020-04-30
+  [NIFTY] tau≈30 filter: 44,882 rows, 522 trading days
+  [BANKNIFTY] Loaded 572,738 rows  2015-01-01 → 2020-04-30
+  [BANKNIFTY] tau≈30 filter: 58,040 rows, 1032 trading days
+
+=================================================================
+STEP 1 (PDF): B-spline smoothing → analytical rho_t(m)
+=================================================================
+  [NIFTY] B-spline rho: 522 days (0 failed / skipped)
+  [BANKNIFTY] B-spline rho: 1031 days (1 failed / skipped)
+  [N50] train     :  363 days
+  [N50] typical   :   79 days
+  [N50] atypical  :   80 days
+  [BNF] train     :  873 days
+  [BNF] typical   :   78 days
+  [BNF] atypical  :   80 days
+
+=================================================================
+TRAINING CONFIGURATION: N50
+=================================================================
+
+  STEP 2 & 3: Mean function & covariance operator (363 training curves)
+
+  STEP 4 & 5: FPCA on the 30×30 covariance operator
+    FPCA: using K=3 components (manual=3, PVE-auto=3), PVE=0.9922
+      λ_1 = 5.883399  (cumPVE=0.6947)
+      λ_2 = 1.752172  (cumPVE=0.9016)
+      λ_3 = 0.767139  (cumPVE=0.9922)
+
+  STEP 6: Computing FPC scores
+    Score matrix shape: (522, 3)
+  Saved FPCA diagnostics → ./fda_complete_outputs/fpca_diagnostics_N50_NIFTY.png
+
+  STEP 7 & 8: Rolling VAR forecast + normalised price RMSE
+    train=N50 → test=NIFTY typical                          N=  79  RMSE=0.5655
+    train=N50 → test=NIFTY atypical                         N=  80  RMSE=2.2801
+    train=N50 → test=BANKNIFTY typical                      N=  78  RMSE=0.7589
+    train=N50 → test=BANKNIFTY atypical                     N=  80  RMSE=1.9637
+
+=================================================================
+TRAINING CONFIGURATION: BNF
+=================================================================
+
+  STEP 2 & 3: Mean function & covariance operator (873 training curves)
+
+  STEP 4 & 5: FPCA on the 30×30 covariance operator
+    FPCA: using K=3 components (manual=3, PVE-auto=2), PVE=0.9954
+      λ_1 = 5.602914  (cumPVE=0.7891)
+      λ_2 = 1.341561  (cumPVE=0.9780)
+      λ_3 = 0.123552  (cumPVE=0.9954)
+
+  STEP 6: Computing FPC scores
+    Score matrix shape: (1031, 3)
+  Saved FPCA diagnostics → ./fda_complete_outputs/fpca_diagnostics_BNF_BANKNIFTY.png
+
+  STEP 7 & 8: Rolling VAR forecast + normalised price RMSE
+    train=BNF → test=NIFTY typical                          N=  79  RMSE=0.5260
+    train=BNF → test=NIFTY atypical                         N=  80  RMSE=2.1860
+    train=BNF → test=BANKNIFTY typical                      N=  78  RMSE=0.4848
+    train=BNF → test=BANKNIFTY atypical                     N=  80  RMSE=1.8535
+
+=================================================================
+TRAINING CONFIGURATION: N50+BNF
+=================================================================
+
+  STEP 2 & 3: Mean function & covariance operator (1236 training curves)
+
+  STEP 4 & 5: FPCA on the 30×30 covariance operator
+    FPCA: using K=3 components (manual=3, PVE-auto=3), PVE=0.9918
+      λ_1 = 5.452993  (cumPVE=0.6794)
+      λ_2 = 2.106221  (cumPVE=0.9419)
+      λ_3 = 0.400823  (cumPVE=0.9918)
+
+  STEP 6: Computing FPC scores
+    N50 score matrix: (522, 3)
+    BNF score matrix: (1031, 3)
+  Saved FPCA diagnostics → ./fda_complete_outputs/fpca_diagnostics_N50_BNF_NIFTY.png
+
+  STEP 7 & 8: Rolling VAR forecast + normalised price RMSE
+    train=N50+BNF → test=NIFTY typical                      N=  79  RMSE=0.4461
+    train=N50+BNF → test=NIFTY atypical                     N=  80  RMSE=2.1958
+    train=N50+BNF → test=BANKNIFTY typical                  N=  78  RMSE=0.4791
+    train=N50+BNF → test=BANKNIFTY atypical                 N=  80  RMSE=1.8715
+
+========================================================================
+  RMSEs of normalised option price prediction — FDA (VAR on FPC scores)
+========================================================================
+                                     Test - N50          Test - BNF         
+                                        Typical Atypical    Typical Atypical
+Symbol(s) of Training data Approach                                         
+N50                        FDA (VAR)     0.5655   2.2801     0.7589   1.9637
+BNF                        FDA (VAR)     0.5260   2.1860     0.4848   1.8535
+N50+BNF                    FDA (VAR)     0.4461   2.1958     0.4791   1.8715
+========================================================================
+  LaTeX table saved → ./fda_complete_outputs/rmse_table_fda.tex
+
+=================================================================
+DIAGNOSTIC PLOTS
+=================================================================
+  Saved result diagnostics → ./fda_complete_outputs/fda_result_diagnostics_N50_NIFTY.png
+  Saved result diagnostics → ./fda_complete_outputs/fda_result_diagnostics_N50_BANKNIFTY.png
+  Saved result diagnostics → ./fda_complete_outputs/fda_result_diagnostics_BNF_NIFTY.png
+  Saved result diagnostics → ./fda_complete_outputs/fda_result_diagnostics_BNF_BANKNIFTY.png
+  Saved result diagnostics → ./fda_complete_outputs/fda_result_diagnostics_N50_BNF_NIFTY.png
+  Saved result diagnostics → ./fda_complete_outputs/fda_result_diagnostics_N50_BNF_BANKNIFTY.png
+
+Done! All outputs saved to ./fda_complete_outputs/
+

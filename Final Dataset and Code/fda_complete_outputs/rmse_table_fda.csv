@@ -1,0 +1,6 @@
+,,Test - N50,Test - N50,Test - BNF,Test - BNF
+,,Typical,Atypical,Typical,Atypical
+Symbol(s) of Training data,Approach,,,,
+N50,FDA (VAR),0.5655,2.2801,0.7589,1.9637
+BNF,FDA (VAR),0.526,2.186,0.4848,1.8535
+N50+BNF,FDA (VAR),0.4461,2.1958,0.4791,1.8715

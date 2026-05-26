@@ -1,0 +1,19 @@
+Loading spot price series …
+  [NIFTY] spot series: 1302 days  2015-01-02 → 2020-04-30
+  [BANKNIFTY] spot series: 1308 days  2015-01-01 → 2020-04-30
+
+Computing log returns …
+  [NIFTY50] train     : 1141 observations  mean=0.00024  std=0.00857
+  [NIFTY50] typical   : 79 observations  mean=0.00125  std=0.00968
+  [NIFTY50] atypical  : 81 observations  mean=-0.00260  std=0.03063
+  [BANKNIFTY] train     : 1147 observations  mean=0.00033  std=0.01137
+  [BANKNIFTY] typical   : 79 observations  mean=0.00202  std=0.01557
+  [BANKNIFTY] atypical  : 81 observations  mean=-0.00495  std=0.03780
+
+Generating figures …
+  Saved → ./qq_plot_output/figure2_bnf_vs_n50_train.pdf
+  Saved → ./qq_plot_output/figure3_n50_train_vs_test.pdf
+  Saved → ./qq_plot_output/figure4_bnf_train_vs_test.pdf
+
+All figures saved to  /home/riptide/Documents/MSc Thesis/Code/Final Dataset and Code/qq_plot_output
+

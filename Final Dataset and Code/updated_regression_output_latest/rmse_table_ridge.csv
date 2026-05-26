@@ -1,0 +1,7 @@
+,,Test - N50,Test - N50,Test - BNF,Test - BNF
+,,Typical,Atypical,Typical,Atypical
+Symbol(s) of Training data,Approach,,,,
+-,Benchmark – BS (Hist. Vol),1.1846,2.573,1.2851,2.7972
+N50,Joint Ridge (AR),0.732,2.1651,0.8329,2.1099
+BNF,Joint Ridge (AR),0.6784,2.1727,0.7446,2.1052
+N50+BNF,Joint Ridge (AR),0.5775,2.0176,0.6234,2.1519
